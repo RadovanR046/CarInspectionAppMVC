@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-5">
+    <div class="mb-4">
+        <h1 class="fw-bold">Welcome to your Dashboard</h1>
+        <p class="text-muted">Manage your vehicles and inspection appointments.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h3 class="card-title">My Vehicles</h3>
+                    <p class="card-text text-muted">
+                        Add, edit, delete and review your registered vehicles.
+                    </p>
+
+                    <a asp-controller="Vehicle"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Open Vehicles
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h3 class="card-title">Appointments</h3>
+                    <p class="card-text text-muted">
+                        Schedule inspections, view appointments and cancel pending ones.
+                    </p>
+
+                    <a asp-controller="Appointment"
+                       asp-action="Index"
+                       class="btn btn-success">
+                        Open Appointments
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="Auth"
+           asp-action="Logout"
+           class="btn btn-outline-danger">
+            Logout
+        </a>
+    </div>
+</div>

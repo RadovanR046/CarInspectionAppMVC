@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - CarInspectionApp</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Dashboard">
+                    CarInspectionApp
+                </a>
+
+                <div class="navbar-nav">
+
+                    @if (Context.Session.GetString("Role") == "user")
+                    {
+                        <a class="nav-link"
+                           asp-controller="Home"
+                           asp-action="Dashboard">
+                            Dashboard
+                        </a>
+
+                        <a class="nav-link"
+                           asp-controller="Vehicle"
+                           asp-action="Index">
+                            Vehicles
+                        </a>
+
+                        <a class="nav-link"
+                           asp-controller="Appointment"
+                           asp-action="Index">
+                            Appointments
+                        </a>
+                    }
+
+                    @if (Context.Session.GetString("Role") == "admin")
+                    {
+                        <a class="nav-link"
+                           asp-controller="Admin"
+                           asp-action="Dashboard">
+                            Dashboard
+                        </a>
+
+                        <a class="nav-link"
+                           asp-controller="Admin"
+                           asp-action="Vehicles">
+                            Brands & Models
+                        </a>
+
+                        <a class="nav-link"
+                           asp-controller="Admin"
+                           asp-action="Stations">
+                            Stations
+                        </a>
+
+                        <a class="nav-link"
+                           asp-controller="Admin"
+                           asp-action="Appointments">
+                            Appointments
+                        </a>
+                    }
+
+                    @if (Context.Session.GetString("Role") != null)
+                    {
+                        <a class="nav-link text-danger"
+                           asp-controller="Auth"
+                           asp-action="Logout">
+                            Logout
+                        </a>
+                    }
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

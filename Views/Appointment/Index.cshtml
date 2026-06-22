@@ -1,0 +1,57 @@
+﻿@model List<CarInspectionApp.Models.Appointment>
+
+<h1>My Appointments</h1>
+
+<a asp-controller="Home" asp-action="Dashboard" class="btn btn-secondary mb-3">
+    Back to Dashboard
+</a>
+
+<a asp-controller="Appointment" asp-action="Create" class="btn btn-success mb-3">
+    Create Appointment
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Vehicle</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Station</th>
+            <th>Worker</th>
+            <th>Status</th>
+            <th>Note</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var appointment in Model)
+        {
+            <tr>
+                <td>
+                    @appointment.Vehicle.CarModel.Brand.BrandName
+                    @appointment.Vehicle.CarModel.ModelName
+                </td>
+                <td>@appointment.TimeSlot.Date.ToString("dd.MM.yyyy")</td>
+                <td>@appointment.TimeSlot.Time</td>
+                <td>
+                    @appointment.TimeSlot.Station.Address,
+                    @appointment.TimeSlot.Station.City.Name
+                </td>
+                <td>@appointment.Worker.Name</td>
+                <td>@appointment.Status</td>
+                <td>@appointment.Note</td>
+                <td>
+                    @if (appointment.Status == "Pending")
+                    {
+                        <a asp-action="Cancel"
+                           asp-route-id="@appointment.AppointmentId"
+                           class="btn btn-danger">
+                            Cancel
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

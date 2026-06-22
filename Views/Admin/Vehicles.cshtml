@@ -1,0 +1,75 @@
+﻿@model List<CarInspectionApp.Models.Brand>
+
+@{
+    ViewData["Title"] = "Vehicle Catalog";
+}
+
+<div class="container mt-5">
+    <h1 class="fw-bold mb-4">Vehicle Catalog</h1>
+
+    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-secondary mb-4">
+        Back to Dashboard
+    </a>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h4>Add New Brand</h4>
+
+            <form asp-controller="Admin" asp-action="AddBrand" method="post" class="d-flex gap-2">
+                <input name="brandName" class="form-control" placeholder="Brand name" />
+                <button type="submit" class="btn btn-primary">Add Brand</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var brand in Model)
+        {
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <h4 class="fw-bold">@brand.BrandName</h4>
+
+                        <a asp-controller="Admin"
+                           asp-action="DeleteBrand"
+                           asp-route-id="@brand.BrandId"
+                           class="btn btn-sm btn-outline-danger mb-3">
+                            Delete Brand
+                        </a>
+
+                        <ul class="list-group mb-3">
+                            @foreach (var carModel in brand.Models)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>@carModel.ModelName</span>
+
+                                    <a asp-controller="Admin"
+                                       asp-action="DeleteModel"
+                                       asp-route-id="@carModel.CarModelId"
+                                       class="btn btn-sm btn-danger">
+                                        Delete
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+
+                        <form asp-controller="Admin" asp-action="AddModel" method="post">
+                            <input type="hidden" name="brandId" value="@brand.BrandId" />
+
+                            <div class="mb-2">
+                                <input name="modelName"
+                                       class="form-control"
+                                       placeholder="New model name" />
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100">
+                                Add Model
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

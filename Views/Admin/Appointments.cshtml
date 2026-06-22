@@ -1,0 +1,72 @@
+﻿@model List<CarInspectionApp.Models.Appointment>
+
+<div class="container mt-5">
+    <h1 class="fw-bold mb-4">All Appointments</h1>
+
+    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-secondary mb-3">
+        Back to Dashboard
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Vehicle</th>
+                <th>Station</th>
+                <th>Date</th>
+                <th>Worker</th>
+                <th>Status</th>
+                <th>Change Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var appointment in Model)
+            {
+                <tr>
+                    <td>@appointment.Vehicle.User.Name</td>
+                    <td>
+                        @appointment.Vehicle.CarModel.Brand.BrandName
+                        @appointment.Vehicle.CarModel.ModelName
+                    </td>
+                    <td>
+                        @appointment.TimeSlot.Station.Address,
+                        @appointment.TimeSlot.Station.City.Name
+                    </td>
+                    <td>
+                        @appointment.TimeSlot.Date.ToString("dd.MM.yyyy")
+                        @appointment.TimeSlot.Time
+                    </td>
+                    <td>@appointment.Worker.Name</td>
+                    <td>@appointment.Status</td>
+                    <td>
+                        <form asp-controller="Admin"
+                              asp-action="ChangeAppointmentStatus"
+                              method="post"
+                              class="d-flex gap-2">
+
+                            <input type="hidden"
+                                   name="appointmentId"
+                                   value="@appointment.AppointmentId" />
+
+                            <select name="status" class="form-control">
+                                <option value="Pending">Pending</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="In progress">In progress</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Failed">Failed</option>
+                                <option value="Cancelled">Cancelled</option>
+                                <option value="Missed">Missed</option>
+                                <option value="Rescheduled">Rescheduled</option>
+                            </select>
+
+                            <button type="submit" class="btn btn-primary">
+                                Save
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

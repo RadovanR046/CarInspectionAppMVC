@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-5">
+    <div class="mb-4">
+        <h1 class="fw-bold">Admin Dashboard</h1>
+        <p class="text-muted">Manage vehicles, appointments, stations, workers and time slots.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4>Vehicles</h4>
+                    <p class="text-muted">View all registered vehicles.</p>
+                    <a asp-controller="Admin" asp-action="Vehicles" class="btn btn-primary">
+                        Open Vehicles
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4>Appointments</h4>
+                    <p class="text-muted">View and manage inspection appointments.</p>
+                    <a asp-controller="Admin" asp-action="Appointments" class="btn btn-success">
+                        Open Appointments
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4>Stations</h4>
+                    <p class="text-muted">Manage inspection stations.</p>
+                    <a asp-controller="Admin" asp-action="Stations" class="btn btn-warning">
+                        Open Stations
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="Auth" asp-action="Logout" class="btn btn-outline-danger">
+            Logout
+        </a>
+    </div>
+</div>

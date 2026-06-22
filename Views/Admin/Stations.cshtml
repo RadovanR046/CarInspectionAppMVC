@@ -1,0 +1,199 @@
+﻿@model List<CarInspectionApp.Models.Station>
+
+@{
+    ViewData["Title"] = "Stations";
+}
+
+<div class="container mt-5">
+    <h1 class="fw-bold mb-4">Stations</h1>
+
+    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-secondary mb-4">
+        Back to Dashboard
+    </a>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h4>Add New Station</h4>
+
+            <form asp-controller="Admin" asp-action="AddStation" method="post">
+                <div class="mb-3">
+                    <label>City</label>
+                    <select name="CityId" class="form-control">
+                        @foreach (CarInspectionApp.Models.City city in ViewBag.Cities)
+                        {
+                            <option value="@city.CityId">@city.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Address</label>
+                    <input name="Address" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Start Time</label>
+                    <input name="StartTime" type="time" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>End Time</label>
+                    <input name="EndTime" type="time" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Working Days</label>
+                    <input name="WorkingDays"
+                           class="form-control"
+                           placeholder="MON,TUE,WED,THU,FRI" />
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Station
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var station in Model)
+        {
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <h4>@station.City.Name</h4>
+                        <p class="text-muted">@station.Address</p>
+
+                        <p>
+                            <strong>Work time:</strong>
+                            @station.StartTime - @station.EndTime
+                        </p>
+
+                        <p>
+                            <strong>Days:</strong>
+                            @station.WorkingDays
+                        </p>
+
+                        <p>
+                            <strong>Workers:</strong>
+                            @station.Workers.Count
+                        </p>
+
+                        <p>
+                            <strong>Time slots:</strong>
+                            @station.TimeSlots.Count
+                        </p>
+
+                        <hr />
+
+                        <h5>Add Worker</h5>
+
+                        <form asp-controller="Admin" asp-action="AddWorker" method="post">
+                            <input type="hidden" name="StationId" value="@station.StationId" />
+
+                            <div class="mb-2">
+                                <input name="Name" class="form-control" placeholder="Worker name" />
+                            </div>
+
+                            <div class="mb-2">
+                                <input name="PhoneNumber" class="form-control" placeholder="Phone number" />
+                            </div>
+
+                            <div class="mb-2">
+                                <input name="Email" class="form-control" placeholder="Email" />
+                            </div>
+
+                            <div class="mb-2">
+                                <input name="Salary" type="number" class="form-control" placeholder="Salary" />
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100">
+                                Add Worker
+                            </button>
+                        </form>
+
+                        @if (station.Workers.Any())
+                        {
+                            <hr />
+                            <h5>Workers</h5>
+
+                            <ul class="list-group">
+                                @foreach (var worker in station.Workers)
+                                {
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span>
+                                            <strong>@worker.Name</strong><br />
+                                            <small>@worker.Email</small>
+                                        </span>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="DeleteWorker"
+                                           asp-route-id="@worker.WorkerId"
+                                           class="btn btn-sm btn-danger">
+                                            Delete
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        }
+
+                        <hr />
+
+                        <h5>Add Time Slot</h5>
+
+                        <form asp-controller="Admin" asp-action="AddTimeSlot" method="post">
+                            <input type="hidden" name="StationId" value="@station.StationId" />
+
+                            <div class="mb-2">
+                                <input name="Date" type="date" class="form-control" />
+                            </div>
+
+                            <div class="mb-2">
+                                <input name="Time" type="time" class="form-control" />
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                Add Time Slot
+                            </button>
+                        </form>
+
+                        @if (station.TimeSlots.Any())
+                        {
+                            <hr />
+                            <h5>Time Slots</h5>
+
+                            <ul class="list-group">
+                                @foreach (var slot in station.TimeSlots.OrderBy(t => t.Date).ThenBy(t => t.Time))
+                                {
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span>
+                                            @slot.Date.ToString("dd.MM.yyyy") @slot.Time
+                                            <strong>(@slot.Status)</strong>
+                                        </span>
+
+                                        @if (slot.Status != "Occupied")
+                                        {
+                                            <a asp-controller="Admin"
+                                               asp-action="DeleteTimeSlot"
+                                               asp-route-id="@slot.TimeSlotId"
+                                               class="btn btn-sm btn-danger">
+                                                Delete
+                                            </a>
+                                        }
+                                    </li>
+                                }
+                            </ul>
+                        }
+
+                        <a asp-controller="Admin"
+                           asp-action="DeleteStation"
+                           asp-route-id="@station.StationId"
+                           class="btn btn-danger w-100 mt-3">
+                            Delete Station
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

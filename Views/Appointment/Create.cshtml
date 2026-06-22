@@ -1,0 +1,52 @@
+﻿@model CarInspectionApp.Models.Appointment
+
+<h1>Create Appointment</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Vehicle</label>
+        <select asp-for="VehicleId" class="form-control">
+            @foreach (CarInspectionApp.Models.Vehicle vehicle in ViewBag.Vehicles)
+            {
+                <option value="@vehicle.VehicleId">
+                    @vehicle.CarModel.Brand.BrandName @vehicle.CarModel.ModelName - @vehicle.VinNumber
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Time Slot</label>
+        <select asp-for="TimeSlotId" class="form-control">
+            @foreach (CarInspectionApp.Models.TimeSlot slot in ViewBag.TimeSlots)
+            {
+                <option value="@slot.TimeSlotId">
+                    @slot.Date.ToString("dd.MM.yyyy") @slot.Time - @slot.Station.Address, @slot.Station.City.Name
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Worker</label>
+        <select asp-for="WorkerId" class="form-control">
+            @foreach (CarInspectionApp.Models.Worker worker in ViewBag.Workers)
+            {
+                <option value="@worker.WorkerId">
+                    @worker.Name
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Note</label>
+        <textarea asp-for="Note" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Schedule</button>
+
+    <a asp-controller="Appointment" asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+</form>

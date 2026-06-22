@@ -1,0 +1,51 @@
+﻿@model List<CarInspectionApp.Models.Vehicle>
+
+<h1>My Vehicles</h1>
+
+<a asp-controller="Vehicle" asp-action="Create" class="btn btn-success mb-3">
+    Add Vehicle
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>VIN</th>
+            <th>Engine</th>
+            <th>Fuel</th>
+            <th>Transmission</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var vehicle in Model)
+        {
+            <tr>
+                <td>@vehicle.CarModel.Brand.BrandName</td>
+                <td>@vehicle.CarModel.ModelName</td>
+                <td>@vehicle.VinNumber</td>
+                <td>@vehicle.EngineDisplacement</td>
+                <td>@vehicle.FuelType</td>
+                <td>@vehicle.TransmissionType</td>
+                <td>@vehicle.ProductionYear</td>
+                <td>
+                    <a asp-controller="Vehicle"
+                       asp-action="Delete"
+                       asp-route-id="@vehicle.VehicleId"
+                       class="btn btn-danger">
+                        Delete
+                    </a>
+                    <a asp-controller="Vehicle"
+                       asp-action="Edit"
+                       asp-route-id="@vehicle.VehicleId"
+                       class="btn btn-warning">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
